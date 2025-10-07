@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KokoRent - Sewa Motor Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .money-animation {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            animation: fall 3s linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #dc2626 0%, #1e40af 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #dc2626, #1e40af);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .photo-frame {
+            border: 4px solid #dc2626;
+            border-radius: 12px;
+            background: #f8fafc;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="hero-bg text-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold">🏍️ KokoRent</div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('home')" class="nav-link px-4 py-2 rounded-lg">Beranda</a>
+                    <a href="#" onclick="showPage('menu')" class="nav-link px-4 py-2 rounded-lg">Menu Motor</a>
+                    <a href="#" onclick="showPage('order')" class="nav-link px-4 py-2 rounded-lg">Pemesanan</a>
+                    <a href="#" onclick="showPage('contact')" class="nav-link px-4 py-2 rounded-lg">Kontak</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <a href="#" onclick="showPage('home')" class="block py-2 px-4 hover:bg-white hover:bg-opacity-10 rounded">Beranda</a>
+                <a href="#" onclick="showPage('menu')" class="block py-2 px-4 hover:bg-white hover:bg-opacity-10 rounded">Menu Motor</a>
+                <a href="#" onclick="showPage('order')" class="block py-2 px-4 hover:bg-white hover:bg-opacity-10 rounded">Pemesanan</a>
+                <a href="#" onclick="showPage('contact')" class="block py-2 px-4 hover:bg-white hover:bg-opacity-10 rounded">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-bg text-white min-h-screen flex items-center pt-20">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h1 class="text-5xl md:text-6xl font-bold mb-6">Sewa Motor Mudah & Terpercaya</h1>
+                        <p class="text-xl mb-8 opacity-90">Nikmati perjalanan Anda dengan motor berkualitas dari KokoRent. Harga terjangkau, pelayanan terbaik!</p>
+                        <button onclick="showPage('menu')" class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold">
+                            Lihat Motor Tersedia 🏍️
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-9xl animate-bounce">🏍️</div>
+                        <p class="text-2xl mt-4 font-semibold">Siap Melaju!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-16 text-gray-800">Mengapa Pilih KokoRent?</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card-hover bg-gradient-to-br from-red-50 to-blue-50 p-8 rounded-xl text-center">
+                        <div class="text-5xl mb-4">😎</div>
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Biar Keren</h3>
+                        <p class="text-gray-600">Bawa Supra Bapak seperti bawa ZX</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-blue-50 to-red-50 p-8 rounded-xl text-center">
+                        <div class="text-5xl mb-4">💰</div>
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Harga Terjangkau</h3>
+                        <p class="text-gray-600">Tarif sewa yang bersahabat di kantong</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-red-50 to-blue-50 p-8 rounded-xl text-center">
+                        <div class="text-5xl mb-4">🛡️</div>
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Aman Terpercaya</h3>
+                        <p class="text-gray-600">Motor terawat dan asuransi lengkap</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu" class="page">
+        <section class="pt-24 pb-20 bg-gradient-to-br from-red-50 to-blue-50 min-h-screen">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold text-center mb-16 text-gray-800">Menu Motor Tersedia</h1>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="photo-frame m-4">
+                            <img src="matic.jpg" alt="Motor Matic" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Motor Matic</h3>
+                            <p class="text-gray-600 mb-4">Honda Beat, Yamaha Mio, dll</p>
+                            <div class="text-2xl font-bold text-red-600 mb-4">Rp 50.000/hari</div>
+                            <button onclick="showPage('order')" class="btn-primary w-full text-white py-3 rounded-lg font-semibold">
+                                Sewa Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="photo-frame m-4">
+                            <img src="sport.jpg" alt="Motor Sport" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Motor Sport</h3>
+                            <p class="text-gray-600 mb-4">Yamaha R15, Honda CBR, dll</p>
+                            <div class="text-2xl font-bold text-red-600 mb-4">Rp 80.000/hari</div>
+                            <button onclick="showPage('order')" class="btn-primary w-full text-white py-3 rounded-lg font-semibold">
+                                Sewa Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="photo-frame m-4">
+                            <img src="bebek.jpg" alt="Motor Bebek" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Motor Bebek</h3>
+                            <p class="text-gray-600 mb-4">Honda Supra, Yamaha Jupiter, dll</p>
+                            <div class="text-2xl font-bold text-red-600 mb-4">Rp 45.000/hari</div>
+                            <button onclick="showPage('order')" class="btn-primary w-full text-white py-3 rounded-lg font-semibold">
+                                Sewa Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Order Page -->
+    <div id="order" class="page">
+        <section class="pt-24 pb-20 bg-gradient-to-br from-blue-50 to-red-50 min-h-screen">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <h1 class="text-4xl font-bold text-center mb-16 text-gray-800">Form Pemesanan</h1>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <form id="orderForm" onsubmit="submitOrder(event)">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Nama Lengkap</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">No. WhatsApp</label>
+                                <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Jenis Motor</label>
+                                <select name="jenis_motor" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                                    <option value="">Pilih Jenis Motor</option>
+                                    <option value="Motor Matic">Motor Matic - Rp 50.000/hari</option>
+                                    <option value="Motor Sport">Motor Sport - Rp 80.000/hari</option>
+                                    <option value="Motor Bebek">Motor Bebek - Rp 45.000/hari</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Durasi Sewa (hari)</label>
+                                <input type="number" name="durasi" min="1" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Tanggal Mulai</label>
+                                <input type="date" name="tanggal_mulai" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Alamat Pengambilan</label>
+                                <input type="text" name="alamat" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full text-white py-4 rounded-lg text-lg font-semibold">
+                            Kirim Pesanan 🏍️
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="pt-24 pb-20 bg-gradient-to-br from-red-50 to-blue-50 min-h-screen">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <h1 class="text-4xl font-bold text-center mb-16 text-gray-800">Hubungi Kami</h1>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <form id="contactForm" onsubmit="submitContact(event)">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Nama</label>
+                            <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Pesan</label>
+                            <textarea name="pesan" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full text-white py-4 rounded-lg text-lg font-semibold">
+                            Kirim Pesan 📧
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="hero-bg text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">🏍️ KokoRent</h3>
+                    <p class="opacity-90">Sewa motor terpercaya dengan pelayanan terbaik untuk perjalanan Anda.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li>Sewa Motor Harian</li>
+                        <li>Sewa Motor Mingguan</li>
+                        <li>Sewa Motor Bulanan</li>
+                        <li>Antar Jemput Motor</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Ikuti Kami</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6289510197324" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-green-500 px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://instagram.com/prabowo" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-pink-500 px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987c6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297L3.323 16.988c-.49-.49-.49-1.297 0-1.786l1.297-1.297c-.49-.875-.49-1.948 0-2.823l1.297-1.297c.49-.49 1.297-.49 1.786 0l1.297 1.297c.875-.49 1.948-.49 2.823 0l1.297-1.297c.49-.49 1.297-.49 1.786 0l1.297 1.297c.49.875.49 1.948 0 2.823l-1.297 1.297c.49.875.49 1.948 0 2.823l-1.297 1.297c-.49.49-1.297.49-1.786 0l-1.297-1.297c-.875.49-1.948.49-2.823 0z"/>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white border-opacity-20 mt-8 pt-8 text-center opacity-75">
+                <p>&copy; 2025 KokoRent. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Start money animation for the new page
+            startMoneyAnimation();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Money falling animation
+        function createMoneyEmoji() {
+            const money = document.createElement('div');
+            money.className = 'money-animation';
+            money.textContent = '💰';
+            money.style.left = Math.random() * 100 + 'vw';
+            money.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(money);
+            
+            setTimeout(() => {
+                money.remove();
+            }, 3000);
+        }
+
+        function startMoneyAnimation() {
+            // Clear any existing intervals
+            if (window.moneyInterval) {
+                clearInterval(window.moneyInterval);
+            }
+            
+            // Start new animation
+            window.moneyInterval = setInterval(createMoneyEmoji, 800);
+            
+            // Stop after 10 seconds
+            setTimeout(() => {
+                if (window.moneyInterval) {
+                    clearInterval(window.moneyInterval);
+                }
+            }, 10000);
+        }
+
+        // Google Sheets Integration Configuration
+        const GOOGLE_SHEETS_CONFIG = {
+            // Ganti dengan URL Google Apps Script Web App Anda
+            ORDER_SHEET_URL: 'https://script.google.com/macros/s/AKfycbxiKenZM0v3-l1fVgL1Fj_c0qiKC_s-kQOaO3rIIXpvLUTyoamc9goUs1z6pHUlI0xUtg/exec',
+            CONTACT_SHEET_URL: 'https://script.google.com/macros/s/AKfycbxiKenZM0v3-l1fVgL1Fj_c0qiKC_s-kQOaO3rIIXpvLUTyoamc9goUs1z6pHUlI0xUtg/exec'
+        };
+
+        // Function to send data to Google Sheets (No CORS)
+        async function sendToGoogleSheets(url, data) {
+            try {
+                // Create form data for no-cors mode
+                const formData = new FormData();
+                Object.keys(data).forEach(key => {
+                    formData.append(key, data[key]);
+                });
+                
+                // Add timestamp
+                formData.append('timestamp', new Date().toLocaleString('id-ID'));
+                
+                // Send using no-cors mode
+                const response = await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+                
+                return true; // Always return true in no-cors mode
+            } catch (error) {
+                console.error('Error sending to Google Sheets:', error);
+                return false;
+            }
+        }
+
+        // Form submissions
+        async function submitOrder(event) {
+            event.preventDefault();
+            
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            // Show loading state
+            submitButton.innerHTML = 'Mengirim... ⏳';
+            submitButton.disabled = true;
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Send to Google Sheets
+            const success = await sendToGoogleSheets(GOOGLE_SHEETS_CONFIG.ORDER_SHEET_URL, data);
+            
+            // Reset button state
+            submitButton.innerHTML = originalText;
+            submitButton.disabled = false;
+            
+            if (success) {
+                alert('Terima kasih! Pesanan Anda telah diterima dan tersimpan. Kami akan menghubungi Anda segera melalui WhatsApp.');
+                event.target.reset();
+            } else {
+                alert('Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami langsung via WhatsApp.');
+            }
+        }
+
+        async function submitContact(event) {
+            event.preventDefault();
+            
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            // Show loading state
+            submitButton.innerHTML = 'Mengirim... ⏳';
+            submitButton.disabled = true;
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Send to Google Sheets
+            const success = await sendToGoogleSheets(GOOGLE_SHEETS_CONFIG.CONTACT_SHEET_URL, data);
+            
+            // Reset button state
+            submitButton.innerHTML = originalText;
+            submitButton.disabled = false;
+            
+            if (success) {
+                alert('Terima kasih! Pesan Anda telah terkirim dan tersimpan. Kami akan merespons segera.');
+                event.target.reset();
+            } else {
+                alert('Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami langsung.');
+            }
+        }
+
+        // Initialize money animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            startMoneyAnimation();
+        });
+
+        // Set minimum date to today for date input
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[name="tanggal_mulai"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ae30a463ff3f31',t:'MTc1OTg0ODQwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
